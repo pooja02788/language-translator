@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Language Translator</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🌍 Language Translator</h1>
+
+        <p>Translate text into different languages instantly.</p>
+
+        <form method="POST">
+
+            <label for="source">From Language</label>
+
+            <select name="source" id="source">
+                <option value="en" {% if source == "en" %}selected{% endif %}>English</option>
+                <option value="ta" {% if source == "ta" %}selected{% endif %}>Tamil</option>
+                <option value="hi" {% if source == "hi" %}selected{% endif %}>Hindi</option>
+                <option value="fr" {% if source == "fr" %}selected{% endif %}>French</option>
+                <option value="es" {% if source == "es" %}selected{% endif %}>Spanish</option>
+                <option value="de" {% if source == "de" %}selected{% endif %}>German</option>
+                <option value="ja" {% if source == "ja" %}selected{% endif %}>Japanese</option>
+                <option value="zh" {% if source == "zh" %}selected{% endif %}>Chinese</option>
+                <option value="ar" {% if source == "ar" %}selected{% endif %}>Arabic</option>
+                <option value="it" {% if source == "it" %}selected{% endif %}>Italian</option>
+            </select>
+
+            <label for="target">To Language</label>
+
+            <select name="target" id="target">
+                <option value="ta" {% if target == "ta" %}selected{% endif %}>Tamil</option>
+                <option value="en" {% if target == "en" %}selected{% endif %}>English</option>
+                <option value="hi" {% if target == "hi" %}selected{% endif %}>Hindi</option>
+                <option value="fr" {% if target == "fr" %}selected{% endif %}>French</option>
+                <option value="es" {% if target == "es" %}selected{% endif %}>Spanish</option>
+                <option value="de" {% if target == "de" %}selected{% endif %}>German</option>
+                <option value="ja" {% if target == "ja" %}selected{% endif %}>Japanese</option>
+                <option value="zh" {% if target == "zh" %}selected{% endif %}>Chinese</option>
+                <option value="ar" {% if target == "ar" %}selected{% endif %}>Arabic</option>
+                <option value="it" {% if target == "it" %}selected{% endif %}>Italian</option>
+            </select>
+
+            <label for="text">Enter Text</label>
+
+            <textarea
+                name="text"
+                id="text"
+                maxlength="500"
+                placeholder="Enter your text here..."
+                required>{{ original_text }}</textarea>
+
+            <p class="limit">Maximum 500 characters</p>
+
+            <button type="submit">Translate Text</button>
+
+        </form>
+
+        {% if error %}
+        <div class="error">
+            <h3>Error</h3>
+            <p>{{ error }}</p>
+        </div>
+        {% endif %}
+
+        {% if translated_text %}
+        <div class="result">
+            <h2>Translated Text</h2>
+            <p>{{ translated_text }}</p>
+
+            <button type="button"
+                onclick="navigator.clipboard.writeText(document.getElementById('translation').innerText).then(() => alert('Copied!'))">
+                Copy Translation
+            </button>
+
+            <p id="translation" style="display:none">{{ translated_text }}</p>
+        </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
